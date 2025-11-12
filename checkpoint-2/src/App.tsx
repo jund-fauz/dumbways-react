@@ -1,42 +1,73 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import { ProductCard } from './components/ProductCard'
 
 function App() {
-	const [count, setCount] = useState(0)
-	const addCount = () => setCount(count + 1)
+	const [input, setInput] = useState('')
+	const debouncedInput = useDebounce(input, 1000)
+	const [data, setData] = useState<Array<any>>([])
+	const [loading, setLoading] = useState(false)
+
+	useEffect(() => {
+		setLoading(true)
+		if (debouncedInput) {
+			fetch(`https://dummyjson.com/products/search?q=${debouncedInput}`)
+				.then((res) => res.json())
+				.then((data) => {
+					setData(data.products)
+					setLoading(false)
+				})
+		} else {
+			fetch('https://dummyjson.com/products')
+				.then((res) => res.json())
+				.then((data) => {
+					setData(data.products)
+					setLoading(false)
+				})
+		}
+	}, [debouncedInput])
 
 	return (
 		<>
+			<input
+				type='text'
+				placeholder='Cari produk...'
+				value={input}
+				onChange={(e) => setInput(e.target.value)}
+			/>
+			{loading && <p>Loading...</p>}
 			<div className='main'>
-				<ProductCard
-					name='Sepatu'
-					image='https://www.skechers.id/media/catalog/product/cache/385762a622ece62f2fa8ee98fb5e338a/0/8/0888-SKE232838OFW0NA11H-2.jpg'
-					price={250000}
-					addCount={addCount}
-				/>
-				<ProductCard
-					name='Kaos'
-					image='https://contents.mediadecathlon.com/p2606947/k$1c9e0ffdefc3e67bdeabc82be7893e93/kaos-lari-pria-dry-merah-decathlon-8771124.jpg?f=1920x0&format=auto'
-					price={150000}
-					addCount={addCount}
-				/>
-				<ProductCard
-					name='Celana'
-					image='https://contents.mediadecathlon.com/p1976124/k$1d6ae1d0ef5405c487c641293f21307b/celana-panjang-mendaki-off-road-pria-reguler-nh500-abu-abu-quechua-968672.jpg?f=1920x0&format=auto'
-					price={200000}
-					addCount={addCount}
-				/>
-				<ProductCard
-					name='Topi'
-					image='https://upload.jaknot.com/2025/03/images/products/23d44e/original/flb-topi-baseball-cap-polos-detail-polkadot-mz237.jpg'
-					price={100000}
-					addCount={addCount}
-				/>
+				{data.length > 0 ? (
+					data.map((product) => (
+						<ProductCard
+							key={product.id}
+							name={product.title}
+							price={product.price}
+							image={product.images[0]}
+						/>
+					))
+				) : (
+					<p>Produk dengan '{debouncedInput}' tidak ditemukan</p>
+				)}
 			</div>
-			<div>Jumlah pesanan: {count} item</div>
 		</>
 	)
 }
 
 export default App
+
+function useDebounce(value: string, delay: number) {
+	const [debouncedValue, setDebouncedValue] = useState(value)
+
+	useEffect(() => {
+		const handler = setTimeout(() => {
+			setDebouncedValue(value)
+		}, delay)
+
+		return () => {
+			clearTimeout(handler)
+		}
+	}, [value, delay])
+
+	return debouncedValue
+}
