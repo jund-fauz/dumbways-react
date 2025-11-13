@@ -1,9 +1,11 @@
-export function ProductCard({ name, price, image }: { name: string; price: number; image: string }) {
+import { Link } from "react-router-dom";
+
+export function ProductCard({ id, name, price, image }: { id: number, name: string; price: number; image: string }) {
     return (
-        <div className="product-card">
-            <img src={image} alt={name} className="product-image" />
-            <h2 className="product-name">{name}</h2>
-            <p className="product-price">${price}</p>
-        </div>
+        <Link to={`/products/${id}`} className="border-gray-300 p-4 border rounded-xl text-left max-w-52 my-4 mx-auto">
+            <img src={image} alt={name} className="w-full h-auto rounded-xl" />
+            <h2 className="text-xl mt-3 mb-2">{name}</h2>
+            <p className="text-green-600 font-bold">${price}</p>
+        </Link>
     )
 }

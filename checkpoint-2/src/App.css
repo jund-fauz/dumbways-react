@@ -1,60 +1,6 @@
 #root {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1rem 0;
   text-align: center;
-}
-.main {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.product-card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
-  text-align: left;
-  max-width: 200px;
-  margin: 16px auto;
-  & button {
-    color: white;
-  }
-}
-.product-image {
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-}
-.product-name {
-  font-size: 1.2em;
-  margin: 12px 0 8px 0;
-}
-.product-price {
-  color: #28a745;
-  font-weight: bold;
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }
