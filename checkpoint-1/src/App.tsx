@@ -1,33 +1,32 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
-import './App.css'
-import { Button } from './components/ui/button'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Home } from './pages/Home'
 import { About } from './pages/About'
-import { Posts } from './pages/Posts'
-import { PostDetail } from './pages/PostDetail'
+import { Products } from './pages/Products'
+import { Header } from './components/Header'
+import { AuthProvider } from './context/AuthProvider'
+import { Login } from './pages/Login'
+import { PrivateRoute } from './lib/PrivateRoute'
 
 function App() {
 	return (
-		<BrowserRouter>
-			<div className='w-full flex gap-4 p-4 justify-center border-b mb-8'>
-				<Button asChild variant='outline'>
-					<Link to='/'>Home</Link>
-				</Button>
-				<Button asChild variant='outline'>
-					<Link to='/about'>About</Link>
-				</Button>
-				<Button asChild variant='outline'>
-					<Link to='/posts'>Posts</Link>
-				</Button>
-			</div>
-			<Routes>
-				<Route path='/' element={<Home />} />
-				<Route path='/about' element={<About />} />
-				<Route path='/posts' element={<Posts />} >
-					<Route path=':postId' element={<PostDetail />} />
-				</Route>
-			</Routes>
-		</BrowserRouter>
+		<AuthProvider>
+			<BrowserRouter>
+				<Header />
+				<Routes>
+					<Route path='/' element={<Home />} />
+					<Route path='/about' element={<About />} />
+					<Route path='/login' element={<Login />} />
+					<Route
+						path='/products'
+						element={
+							<PrivateRoute>
+								<Products />
+							</PrivateRoute>
+						}
+					/>
+				</Routes>
+			</BrowserRouter>
+		</AuthProvider>
 	)
 }
 

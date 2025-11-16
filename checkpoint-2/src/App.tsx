@@ -1,33 +1,34 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
-import { Button } from './components/ui/button'
-import { Home } from './pages/Home'
-import { Products } from './pages/Products'
-import { Cart } from './pages/Cart'
-import { ProductDetail } from './pages/ProductDetail'
+import { Movies } from './pages/Movies'
+import { MovieDetail } from './pages/MovieDetail'
+import { Header } from './components/Header'
+import { Login } from './pages/Login'
+import { Provider } from './context/Provider'
+import { PrivateRoute } from './lib/PrivateRoute'
+import { Favorite } from './pages/Favorite'
 
 function App() {
 	return (
-		<BrowserRouter>
-			<div className="mb-5 pb-5 flex justify-center gap-4 border-b">
-				<Button variant='outline' asChild>
-					<Link to='/'>Home</Link>
-				</Button>
-				<Button variant='outline' asChild>
-					<Link to='/products'>Products</Link>
-				</Button>
-				<Button variant='outline' asChild>
-					<Link to='/cart'>Cart</Link>
-				</Button>
-			</div>
-			<Routes>
-				<Route path='/' element={<Home />} />
-				<Route path='/products' element={<Products />}>
-					<Route path=':productId' element={<ProductDetail />}/>
-				</Route>
-				<Route path='/cart' element={<Cart />} />
-			</Routes>
-		</BrowserRouter>
+		<Provider>
+			<BrowserRouter>
+				<Header />
+				<Routes>
+					<Route path='/' element={<Movies />}>
+						<Route path=':movieId' element={<MovieDetail />} />
+					</Route>
+					<Route path='/login' element={<Login />} />
+					<Route
+						path='/favorite'
+						element={
+							<PrivateRoute>
+								<Favorite />
+							</PrivateRoute>
+						}
+					/>
+				</Routes>
+			</BrowserRouter>
+		</Provider>
 	)
 }
 
