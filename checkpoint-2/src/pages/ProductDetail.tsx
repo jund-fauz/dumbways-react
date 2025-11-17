@@ -6,13 +6,13 @@ import { useParams } from 'react-router-dom'
 export function ProductDetail() {
 	const { productId } = useParams()
 	const [data, setData] = useState<Product>()
-	const {loading, setLoading} = useCart()
+	const { loading, setLoading } = useCart()
 	const { products, addToCart, minusCartQuantity, deleteFromCart } = useCart()
 	const [quantity, setQuantity] = useState(0)
 	const [inCart, setInCart] = useState(false)
 
 	useEffect(() => {
-		if (products.length > 0){
+		if (products.length > 0) {
 			const product = products.find(
 				(product) => product.id == Number(productId)
 			)
@@ -20,12 +20,10 @@ export function ProductDetail() {
 				setInCart(true)
 				setQuantity(product.quantity)
 			}
-		}
-		else {
+		} else {
 			setInCart(false)
 			setQuantity(0)
-				}
-		console.log(products)
+		}
 	}, [products])
 
 	useEffect(() => {
@@ -74,8 +72,8 @@ export function ProductDetail() {
 					)}
 					<p className='max-w-96'>{data.description}</p>
 				</div>
-			) : !loading && (
-				<h1>Produk tidak ditemukan</h1>
+			) : (
+				!loading && <h1>Produk tidak ditemukan</h1>
 			)}
 		</>
 	)

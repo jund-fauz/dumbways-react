@@ -8,9 +8,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 	const addToCart = (id: number) => {
 		setLoading(true)
 		setProducts((prev) => {
-			let contain = false
-			for (let product of prev.values()) if (product.id == id) contain = true
-			if (contain)
+			const product = products.find((value) => value.id == id)
+			if (product)
 				return prev.map((product) =>
 					product.id == id
 						? { ...product, quantity: product.quantity + 1 }
@@ -27,8 +26,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 			let contain = false,
 				isOneQuantity = false
 			for (let product of prev.values()) {
-				if (product.id == id) contain = true
-				if (product.quantity == 1) isOneQuantity = true
+				if (product.id == id) {
+					contain = true
+					if (product.quantity == 1) isOneQuantity = true
+				}
 			}
 			if (contain)
 				if (isOneQuantity) return prev.filter((product) => product.id != id)
@@ -42,13 +43,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 		})
 		setTimeout(() => setLoading(false), 500)
 	}
-	
+
 	const deleteFromCart = (id: number) => {
 		setLoading(true)
-		setProducts(prev => {
-			const product = prev.find(product => product.id)
+		setProducts((prev) => {
+			const product = prev.find((product) => product.id)
 			if (!product) return prev
-			return prev.filter(product => product.id !== id)
+			return prev.filter((product) => product.id !== id)
 		})
 		setTimeout(() => setLoading(false), 500)
 	}
@@ -61,7 +62,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 				minusCartQuantity,
 				loading,
 				setLoading,
-				deleteFromCart
+				deleteFromCart,
 			}}
 		>
 			{children}

@@ -27,7 +27,7 @@ export function ProductCard({
 			setInCart(false)
 			setQuantity(0)
 		}
-	}, [products, id])
+	}, [products])
 
 	return (
 		<div className='flex flex-col gap-2 p-4 mx-auto my-4 border border-gray-300 rounded-xl max-w-52'>
