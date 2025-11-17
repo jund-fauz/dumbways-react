@@ -1,32 +1,16 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { Home } from './pages/Home'
-import { About } from './pages/About'
-import { Products } from './pages/Products'
-import { Header } from './components/Header'
-import { AuthProvider } from './context/AuthProvider'
-import { Login } from './pages/Login'
-import { PrivateRoute } from './lib/PrivateRoute'
+import { TodoForm } from './components/TodoForm'
+import { TodoList } from './components/TodoList'
+import { TodoProvider } from './context/TodoProvider'
 
 function App() {
 	return (
-		<AuthProvider>
-			<BrowserRouter>
-				<Header />
-				<Routes>
-					<Route path='/' element={<Home />} />
-					<Route path='/about' element={<About />} />
-					<Route path='/login' element={<Login />} />
-					<Route
-						path='/products'
-						element={
-							<PrivateRoute>
-								<Products />
-							</PrivateRoute>
-						}
-					/>
-				</Routes>
-			</BrowserRouter>
-		</AuthProvider>
+		<TodoProvider>
+			<div className='flex flex-col items-center justify-center h-screen'>
+				<h1 className='mb-8 font-semibold'>ToDo App</h1>
+				<TodoForm />
+				<TodoList />
+			</div>
+		</TodoProvider>
 	)
 }
 
